@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Our Menu — Food, LLC</title>
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffc0ec;
+      --card:#f8eb8a;
+      --muted:#252525;
+      --accent-1:#f9c2c2; /* chicken badge */
+      --accent-2:#f9c2c2; /* beef badge */
+      --accent-3:#f9c2c2; /* sushi badge */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #fcd3f5 0%, #fcd3f5 100%);
+      color: #111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1200px;
+      background:transparent;
+      border-radius:12px;
+      padding:28px;
+    }
+
+    /* header */
+    header{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:26px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo {
+      width:46px;
+      height:46px;
+      border-radius:10px;
+      background: linear-gradient(135deg,#374151 0%, #1f2937 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:16px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.15);
+    }
+    .company{
+      font-weight:600;
+      color:#111827;
+      font-size:16px;
+    }
+
+    /* page title */
+    .title-wrap{
+      text-align:center;
+      margin:18px 0 34px;
+    }
+    .pretext{
+      color:var(--muted);
+      font-size:14px;
+      letter-spacing:0.02em;
+      margin-bottom:6px;
+    }
+    h1{
+      margin:0;
+      font-size:60px;
+      letter-spacing:-0.01em;
+      color:#1f2937;
+    }
+
+    /* cards grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    /* card */
+    .card{
+      background: var(--card);
+      border-radius:12px;
+      padding:22px;
+      box-shadow: var(--shadow);
+      min-height:220px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s;
+      border: 1px solid rgba(15,23,42,0.03);
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(16,24,40,0.12);
+    }
+
+    .badge{
+      position:absolute;
+      top:18px;
+      right:18px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+
+    .card h3{
+      margin:0 0 10px 0;
+      font-size:18px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+
+    /* individual badge colors */
+    .badge.chicken,
+    .badge.beef,
+    .badge.sushi {
+      background: #f9c2c2;
+      color: #000000;
+    }
+
+    /* responsive */
+    @media (max-width:980px){
+      .grid{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:640px){
+      body{ padding:20px 12px; }
+      .grid{ grid-template-columns:1fr; }
+      h1{ font-size:26px; }
+      .card{ padding:18px; }
+    }
+
+    /* footer spacing */
+    .spacer{ height:28px }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="menu-heading">
+
+    <div class="title-wrap">
+      <h1 id="menu-heading">Our Menu</h1>
+    </div>
+
+    <section class="grid" aria-label="Menu categories">
+      <article class="card" aria-labelledby="chicken-title">
+        <span class="badge chicken" role="note">Coconut Balls</span>
+        <h3 id="chicken-title">Fast Cocount Balls</h3>
+        <p>Ingredients: Sweetened condensed milk, desiccated coconut, vanilla extract.</p>
+        <p>Quick Method:
+​Mix the condensed milk and vanilla extract.
+​Gradually add the desiccated coconut and mix until a stiff, rollable dough forms.
+​Roll the dough into small balls and coat them in extra coconut or pistachio powder.
+​Chill in the refrigerator for 30 minutes until firm.</p>
+      </article>
+
+      <article class="card" aria-labelledby="beef-title">
+        <span class="badge beef" role="note">Cookies</span>
+        <h3 id="beef-title">Instant Skillet Cookies</h3>
+        <p>Ingredients: Flour, sugar, egg, yogurt (or sour cream), baking powder, vanilla, oil for frying.</p>
+        <p>Quick Method:
+​Beat the egg, sugar, and vanilla until creamy.
+​Add the flour, baking powder, and finally the yogurt, mixing until smooth (the batter should be similar to a thick pancake batter).
+​Heat oil in a frying pan (skillet).
+​Spoon the batter into the hot pan. Flip when one side is golden until both sides are cooked (like mini pancakes).
+​Decorate with powdered sugar or melted chocolate.</p>
+      </article>
+
+      <article class="card" aria-labelledby="sushi-title">
+        <span class="badge sushi" role="note">Cookie Log</span>
+        <h3 id="sushi-title">No-Bake Walnut Delight Cookie Log</h3>
+        <p>ngredients: Tea biscuits (e.g., Petit Beurre, crushed), melted butter, powdered sugar, cocoa powder, crushed walnuts, a little milk (if needed).</p>
+        <p>​Mix the crushed biscuits, powdered sugar, cocoa powder, and walnuts.
+​Add the melted butter and stir until the mixture is sandy but sticky. (Add a splash of milk if it's too dry).
+​Press the mixture into a dish or roll it tightly into a log using parchment paper.
+​Refrigerate for 1 to 2 hours until firm, then slice and serve.</p>
+      </article>
+    </section>
+
+    <div class="spacer" aria-hidden="true"></div>
+  </div>
+</body>
+</html>
